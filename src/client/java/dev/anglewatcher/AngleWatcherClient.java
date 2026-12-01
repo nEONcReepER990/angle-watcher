@@ -1,6 +1,7 @@
 package dev.anglewatcher;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.anglewatcher.compat.InputCompat;
 import dev.anglewatcher.config.AngleWatcherConfig;
 import dev.anglewatcher.hud.AngleWatcherAlerts;
 import dev.anglewatcher.hud.AngleWatcherCameraLimit;
@@ -40,7 +41,7 @@ public final class AngleWatcherClient implements ClientModInitializer {
 	 */
 	public static final KeyMapping OPEN_EDITOR = new KeyMapping(
 			"key.anglewatcher.open_editor",
-			InputConstants.Type.KEYSYM,
+			InputCompat.KEYBOARD,
 			InputConstants.UNKNOWN.getValue(),
 			KEY_CATEGORY,
 			1);
@@ -48,7 +49,7 @@ public final class AngleWatcherClient implements ClientModInitializer {
 	/** Unbound by default; flips the master switch in the mod config. */
 	public static final KeyMapping TOGGLE_RENDERING = new KeyMapping(
 			"key.anglewatcher.toggle_rendering",
-			InputConstants.Type.KEYSYM,
+			InputCompat.KEYBOARD,
 			InputConstants.UNKNOWN.getValue(),
 			KEY_CATEGORY,
 			2);
@@ -56,7 +57,7 @@ public final class AngleWatcherClient implements ClientModInitializer {
 	/** Unbound by default; toggles the range camera limit master switch. */
 	public static final KeyMapping TOGGLE_CAMERA_LIMIT = new KeyMapping(
 			"key.anglewatcher.toggle_camera_limit",
-			InputConstants.Type.KEYSYM,
+			InputCompat.KEYBOARD,
 			InputConstants.UNKNOWN.getValue(),
 			KEY_CATEGORY,
 			3);
@@ -79,7 +80,7 @@ public final class AngleWatcherClient implements ClientModInitializer {
 		for (int i = 0; i < count; i++) {
 			bindings[i] = new KeyMapping(
 					"key.anglewatcher.toggle_" + tape + "_range_" + (i + 1),
-					InputConstants.Type.KEYSYM,
+					InputCompat.KEYBOARD,
 					InputConstants.UNKNOWN.getValue(),
 					KEY_CATEGORY,
 					firstOrder + i);

@@ -1,6 +1,7 @@
 package dev.anglewatcher.screen;
 
 import dev.anglewatcher.ModIcons;
+import dev.anglewatcher.compat.InputCompat;
 import dev.anglewatcher.config.AngleWatcherConfig;
 import dev.anglewatcher.config.AngleWatcherConfig.Anchor;
 import dev.anglewatcher.config.AngleWatcherConfig.StripConfig;
@@ -13,7 +14,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -32,6 +32,11 @@ public final class HudEditScreen extends Screen {
 	private static final int SNAP = 2;
 	/** Maximum remembered undo steps. */
 	private static final int MAX_UNDO = 100;
+
+	/** Undo/redo/pin-mode keys, resolved from the running game (GLFW codes on 26.2, SDL on 26.3). */
+	private static final int KEY_Z = InputCompat.key("key.keyboard.z");
+	private static final int KEY_Y = InputCompat.key("key.keyboard.y");
+	private static final int KEY_R = InputCompat.key("key.keyboard.r");
 
 	private static final int HANDLE_W = 0, HANDLE_E = 1, HANDLE_N = 2, HANDLE_S = 3;
 	private static final int HANDLE_NW = 4, HANDLE_NE = 5, HANDLE_SW = 6, HANDLE_SE = 7;
@@ -359,16 +364,16 @@ public final class HudEditScreen extends Screen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (event.hasControlDown() && event.key() == GLFW.GLFW_KEY_Z) {
+		if (event.hasControlDown() && event.key() == KEY_Z) {
 			undo();
 			return true;
 		}
-		if (event.hasControlDown() && (event.key() == GLFW.GLFW_KEY_Y
-				|| (event.hasShiftDown() && event.key() == GLFW.GLFW_KEY_Z))) {
+		if (event.hasControlDown() && (event.key() == KEY_Y
+				|| (event.hasShiftDown() && event.key() == KEY_Z))) {
 			redo();
 			return true;
 		}
-		if (event.key() == GLFW.GLFW_KEY_R) {
+		if (event.key() == KEY_R) {
 			pinMode = !pinMode;
 			return true;
 		}
