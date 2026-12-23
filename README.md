@@ -68,7 +68,7 @@ The HUD itself (tapes, editor, keybinds, commands) works with just Fabric API.
 ./gradlew build
 ```
 
-The jar is produced at `build/libs/anglewatcher-1.1.2.jar` and runs on both 26.3 and
+The jar is produced at `build/libs/anglewatcher-1.1.3.jar` and runs on both 26.3 and
 26.4. A Java 25 toolchain
 is resolved automatically (via the Gradle Foojay resolver), so no specific local
 JDK install is required to build.

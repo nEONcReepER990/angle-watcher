@@ -6,7 +6,8 @@ import dev.anglewatcher.config.AngleWatcherConfig.AlertSound;
 import dev.anglewatcher.config.AngleWatcherConfig.RangeConfig;
 import dev.anglewatcher.config.AngleWatcherConfig.StripConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 
@@ -56,15 +57,12 @@ public final class AngleWatcherAlerts {
 
 	/** Plays the configured vanilla sound as a UI sound (no world position). */
 	private static void play(Minecraft client, AlertSound alert) {
-		if (alert.sound == null) {
+		if (alert.soundId == null) {
 			return;
 		}
-		switch (alert.sound) {
-			case SoundEvent event -> client.getSoundManager().play(SoundCompat.uiSound(event));
-			case Holder<?> holder -> client.getSoundManager()
-					.play(SoundCompat.uiSound(((Holder<SoundEvent>) holder).value()));
-			default -> {
-			}
+		SoundEvent event = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace(alert.soundId));
+		if (event != null) {
+			client.getSoundManager().play(SoundCompat.uiSound(event));
 		}
 	}
 }

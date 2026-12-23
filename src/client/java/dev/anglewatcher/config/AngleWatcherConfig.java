@@ -3,7 +3,6 @@ package dev.anglewatcher.config;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.sounds.SoundEvents;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -216,17 +215,20 @@ public final class AngleWatcherConfig {
 	/** Vanilla sounds selectable for range alerts. */
 	public enum AlertSound {
 		OFF(null),
-		LEVEL_UP(SoundEvents.PLAYER_LEVELUP),
-		XP_PICKUP(SoundEvents.EXPERIENCE_ORB_PICKUP),
-		NOTE_PLING(SoundEvents.NOTE_BLOCK_PLING),
-		ARROW_HIT(SoundEvents.ARROW_HIT_PLAYER),
-		TOAST(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE);
+		LEVEL_UP("player.levelup"),
+		XP_PICKUP("entity.experience_orb.pickup"),
+		NOTE_PLING("block.note_block.pling"),
+		ARROW_HIT("entity.arrow.hit_player"),
+		TOAST("ui.toast.challenge_complete");
 
-		/** {@link SoundEvent} or {@code Holder<SoundEvent>} depending on the vanilla constant. */
-		public final Object sound;
+		/**
+		 * Vanilla sound event id path. The sound is looked up in the registry at play time
+		 * because the field type of the matching {@code SoundEvents} constant changed between 26.3 and 26.4.
+		 */
+		public final String soundId;
 
-		AlertSound(Object sound) {
-			this.sound = sound;
+		AlertSound(String soundId) {
+			this.soundId = soundId;
 		}
 	}
 
