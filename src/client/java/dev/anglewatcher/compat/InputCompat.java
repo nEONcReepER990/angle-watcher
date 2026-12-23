@@ -3,20 +3,21 @@ package dev.anglewatcher.compat;
 import com.mojang.blaze3d.platform.InputConstants;
 
 /**
- * Keyboard-code compatibility between Minecraft 26.2 and 26.3.
+ * Keyboard-code compatibility across Minecraft versions.
  *
- * <p>26.2 feeds GLFW key codes in through {@code InputConstants.Type.KEYSYM}; 26.3
+ * <p>26.2 fed GLFW key codes in through {@code InputConstants.Type.KEYSYM}; 26.3
  * replaced GLFW with SDL, renamed that input type to {@code KEYBOARD} and uses
- * completely different numeric codes (Z is 90 on 26.2 but 29 on 26.3). Baking either
+ * completely different numeric codes (Z is 90 on GLFW but 29 on SDL). Baking either
  * set of constants into the jar would break the other version, so the input type and
- * every key code are resolved from the running game by name instead.</p>
+ * every key code are resolved from the running game by name instead. That lookup works
+ * unchanged on 26.3 and 26.4.</p>
  */
 public final class InputCompat {
 	/**
-	 * The running game's keyboard input type: {@code KEYSYM} on 26.2,
-	 * {@code KEYBOARD} on 26.3. Taken from {@link InputConstants#UNKNOWN}, which every
-	 * version builds with its own keyboard type, so no name lookup or reflection is
-	 * involved.
+	 * The running game's keyboard input type: {@code KEYSYM} on GLFW builds,
+	 * {@code KEYBOARD} on SDL builds (26.3+). Taken from {@link InputConstants#UNKNOWN},
+	 * which every version builds with its own keyboard type, so no name lookup or
+	 * reflection is involved.
 	 */
 	public static final InputConstants.Type KEYBOARD = InputConstants.UNKNOWN.getType();
 

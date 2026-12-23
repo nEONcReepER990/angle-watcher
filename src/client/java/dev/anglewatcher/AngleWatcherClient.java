@@ -11,6 +11,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.util.Mth;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.DeltaTracker;
@@ -104,7 +105,7 @@ public final class AngleWatcherClient implements ClientModInitializer {
 		}
 
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, id("heading_tape"),
-				(graphics, deltaTracker) -> render(graphics, deltaTracker));
+				new TapeHudElement());
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (OPEN_EDITOR.consumeClick()) {
@@ -138,7 +139,25 @@ public final class AngleWatcherClient implements ClientModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	/**
+	 * The HUD element that draws both tapes. It carries both versions of the
+	 * {@code extractRenderState} method: 26.3 calls the 2-argument form (extractor +
+	 * delta tracker), 26.4 calls the 1-argument form. Only the matching one is part of
+	 * the running version's interface, the other is simply an unused method there.
+	 */
+	private static final class TapeHudElement implements HudElement {
+		@Override
+		public void extractRenderState(GuiGraphicsExtractor graphics) {
+			render(graphics);
+		}
+
+		/** 26.3 entry point; not {@code @Override} because the 26.4 interface has only the 1-argument form. */
+		public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+			render(graphics);
+		}
+	}
+
+	private static void render(GuiGraphicsExtractor graphics) {
 		Minecraft client = Minecraft.getInstance();
 		if (client.player == null || client.gui.hud.isHidden()) {
 			return;

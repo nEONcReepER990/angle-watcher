@@ -15,6 +15,9 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Locale;
@@ -33,7 +36,7 @@ public final class HudEditScreen extends Screen {
 	/** Maximum remembered undo steps. */
 	private static final int MAX_UNDO = 100;
 
-	/** Undo/redo/pin-mode keys, resolved from the running game (GLFW codes on 26.2, SDL on 26.3). */
+	/** Undo/redo/pin-mode keys, resolved from the running game so they follow its key scale. */
 	private static final int KEY_Z = InputCompat.key("key.keyboard.z");
 	private static final int KEY_Y = InputCompat.key("key.keyboard.y");
 	private static final int KEY_R = InputCompat.key("key.keyboard.r");
@@ -441,8 +444,47 @@ public final class HudEditScreen extends Screen {
 
 	// ---- Rendering ----------------------------------------------------------
 
+	/**
+	 * Superclass 26.3 {@code Screen#extractRenderState(GuiGraphicsExtractor, int, int,
+	 * float)}, resolved at runtime: 26.4 removed that method, so it cannot be called
+	 * directly from code compiled against 26.4. Null on 26.4+.
+	 */
+	private static final MethodHandle SUPER_EXTRACT_LEGACY = legacySuperExtract();
+
+	private static MethodHandle legacySuperExtract() {
+		try {
+			return MethodHandles.lookup().findSpecial(Screen.class, "extractRenderState",
+					MethodType.methodType(void.class, GuiGraphicsExtractor.class, int.class, int.class, float.class),
+					HudEditScreen.class);
+		} catch (ReflectiveOperationException e) {
+			return null;
+		}
+	}
+
 	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		drawScreen(graphics, graphics.mouseX(), graphics.mouseY());
+		super.extractRenderState(graphics);
+	}
+
+	/**
+	 * 26.3 entry point. Not {@code @Override}: 26.4 replaced it with
+	 * {@link #extractRenderState(GuiGraphicsExtractor)}.
+	 */
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+		drawScreen(graphics, mouseX, mouseY);
+		if (SUPER_EXTRACT_LEGACY == null) {
+			return;
+		}
+		try {
+			// Renders this screen's widgets, the same call super makes on 26.3.
+			SUPER_EXTRACT_LEGACY.invoke(this, graphics, mouseX, mouseY, delta);
+		} catch (Throwable t) {
+			throw new RuntimeException(t);
+		}
+	}
+
+	private void drawScreen(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		// Dim backdrop + faint grid.
 		graphics.fill(0, 0, this.width, this.height, 0x70000000);
 		int grid = 0x18FFFFFF;
@@ -497,8 +539,6 @@ public final class HudEditScreen extends Screen {
 				Component.literal(prettyAnchor(strip.anchor))));
 		undoButton.active = !undoStack.isEmpty();
 		redoButton.active = !redoStack.isEmpty();
-
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
 	}
 
 	private void drawHandles(GuiGraphicsExtractor graphics) {

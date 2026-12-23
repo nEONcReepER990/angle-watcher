@@ -1,11 +1,11 @@
 package dev.anglewatcher.hud;
 
+import dev.anglewatcher.compat.SoundCompat;
 import dev.anglewatcher.config.AngleWatcherConfig;
 import dev.anglewatcher.config.AngleWatcherConfig.AlertSound;
 import dev.anglewatcher.config.AngleWatcherConfig.RangeConfig;
 import dev.anglewatcher.config.AngleWatcherConfig.StripConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -60,9 +60,9 @@ public final class AngleWatcherAlerts {
 			return;
 		}
 		switch (alert.sound) {
-			case SoundEvent event -> client.getSoundManager().play(SimpleSoundInstance.forUI(event, 1.0f));
+			case SoundEvent event -> client.getSoundManager().play(SoundCompat.uiSound(event));
 			case Holder<?> holder -> client.getSoundManager()
-					.play(SimpleSoundInstance.forUI((Holder<SoundEvent>) holder, 1.0f));
+					.play(SoundCompat.uiSound(((Holder<SoundEvent>) holder).value()));
 			default -> {
 			}
 		}

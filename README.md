@@ -4,7 +4,7 @@ Entirely vibe coded and mainly for personal use
 
 # Angle Watcher
 
-A client-side Fabric mod for **Minecraft 26.2 and 26.3** (one jar for both) that adds a
+A client-side Fabric mod for **Minecraft 26.3 and 26.4** (one jar for both) that adds a
 configurable compass HUD:
 a scrolling **heading tape** (yaw) and an optional vertical **pitch tape**, each with
 configurable position, size, and multiple configurable **angle ranges** drawn as colored bands.
@@ -45,11 +45,11 @@ configurable position, size, and multiple configurable **angle ranges** drawn as
 
 | Dependency | Version |
 |---|---|
-| Minecraft | 26.2 or 26.3 (the same jar supports both) |
+| Minecraft | 26.3 or 26.4 (the same jar supports both) |
 | Fabric Loader | ≥ 0.19.5 |
-| Fabric API | 0.160.0+26.2 on 26.2, 0.168.0+26.3 on 26.3 (any build for your game version) |
-| YACL (YetAnotherConfigLib) | 3.9.6+26.2-fabric or 3.9.7+26.3-fabric (optional — only needed for the config screen) |
-| Mod Menu | 20.0.2 on 26.2, 21.0.2 on 26.3 (optional — only needed for the config screen entry) |
+| Fabric API | any build for your game version (tested: 0.170.0+26.3 and 0.170.1+26.4.1) |
+| YACL (YetAnotherConfigLib) | 3.9.12+26.3-fabric on 26.3, 3.9.12+26.4-fabric on 26.4 (optional — only needed for the config screen) |
+| Mod Menu | 21.0.3 on 26.3, 22.0.0-rc.3 on 26.4 (optional — only needed for the config screen entry) |
 | Java | 25+ |
 
 The HUD itself (tapes, editor, keybinds, commands) works with just Fabric API.
@@ -68,8 +68,8 @@ The HUD itself (tapes, editor, keybinds, commands) works with just Fabric API.
 ./gradlew build
 ```
 
-The jar is produced at `build/libs/anglewatcher-1.1.1.jar` and runs on both 26.2 and
-26.3. A Java 25 toolchain
+The jar is produced at `build/libs/anglewatcher-1.1.2.jar` and runs on both 26.3 and
+26.4. A Java 25 toolchain
 is resolved automatically (via the Gradle Foojay resolver), so no specific local
 JDK install is required to build.
 

@@ -171,7 +171,8 @@ public final class AngleWatcherCameraLimit {
 			if (pitch < lo || pitch > hi) {
 				continue;
 			}
-			float clamped = (float) Mth.clamp(pitch, lo + CLAMP_EPSILON, hi - CLAMP_EPSILON);
+			// Plain Math.max/min instead of Mth.clamp: 26.4 removed the helper.
+			float clamped = (float) Math.max(lo + CLAMP_EPSILON, Math.min(hi - CLAMP_EPSILON, pitch));
 			if (clamped != pitch) {
 				player.setXRot(clamped);
 			}

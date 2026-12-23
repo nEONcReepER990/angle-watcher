@@ -6,7 +6,6 @@ import dev.anglewatcher.config.AngleWatcherConfig.ReadoutFormat;
 import dev.anglewatcher.config.AngleWatcherConfig.StripConfig;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.util.Mth;
 
 import java.util.List;
 import java.util.Locale;
@@ -62,8 +61,8 @@ public final class TapeRenderer {
 	 * @return {x1, y1, x2, y2} in real screen pixels
 	 */
 	public int[] layout(StripConfig strip, int screenWidth, int screenHeight) {
-		int width = Mth.clamp(strip.width, 1, screenWidth);
-		int height = Mth.clamp(strip.height, 1, screenHeight);
+		int width = clamp(strip.width, 1, screenWidth);
+		int height = clamp(strip.height, 1, screenHeight);
 
 		int anchorX = 0;
 		int anchorY = 0;
@@ -79,8 +78,8 @@ public final class TapeRenderer {
 			case BOTTOM_RIGHT -> { anchorX = screenWidth - width; anchorY = screenHeight - height; }
 		}
 
-		int x1 = Mth.clamp(anchorX + strip.offsetX, 0, Math.max(0, screenWidth - width));
-		int y1 = Mth.clamp(anchorY + strip.offsetY, 0, Math.max(0, screenHeight - height));
+		int x1 = clamp(anchorX + strip.offsetX, 0, Math.max(0, screenWidth - width));
+		int y1 = clamp(anchorY + strip.offsetY, 0, Math.max(0, screenHeight - height));
 		return new int[]{x1, y1, x1 + width, y1 + height};
 	}
 
@@ -162,6 +161,11 @@ public final class TapeRenderer {
 				graphics.fillGradient(x1 + 1, y2 - edgeFade, x2 - 1, y2, 0, background);
 			}
 		}
+	}
+
+	/** Keeps {@code value} inside [{@code min}, {@code max}]; version-neutral (26.4 removed {@code Mth.clamp}). */
+	private static int clamp(int value, int min, int max) {
+		return Math.max(min, Math.min(max, value));
 	}
 
 	/**

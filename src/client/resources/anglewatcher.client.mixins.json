@@ -3,10 +3,12 @@
 	"minVersion": "0.8",
 	"package": "dev.anglewatcher.compat.mixin",
 	"compatibilityLevel": "JAVA_25",
+	"plugin": "dev.anglewatcher.compat.mixin.AngleWatcherMixinPlugin",
 	"client": [
 		"GuiRenderStateMixin",
 		"GuiRenderStatePipFilterMixin",
-		"YACLScreenMixin"
+		"YACLScreenMixin",
+		"YACLScreenMixin264"
 	],
 	"injectors": {
 		"defaultRequire": 1

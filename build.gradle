@@ -30,7 +30,7 @@ loom {
 }
 
 dependencies {
-	// Minecraft 26.2 is unobfuscated: no mappings dependency is needed.
+	// Minecraft 26.2+ is unobfuscated: no mappings dependency is needed.
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
@@ -59,7 +59,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-	// Minecraft 26.2 requires Java 25. The Foojay resolver in settings.gradle
+	// Minecraft 26.x requires Java 25. The Foojay resolver in settings.gradle
 	// auto-downloads a matching JDK, so no machine-specific java.home is needed.
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(25)

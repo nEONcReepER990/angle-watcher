@@ -1,7 +1,6 @@
 package dev.anglewatcher;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -26,9 +25,20 @@ public final class ModIcons {
 	private ModIcons() {
 	}
 
+	/**
+	 * Draws the whole texture stretched over the rectangle ({@code x}, {@code y}) to
+	 * ({@code x + width}, {@code y + height}), untinted.
+	 *
+	 * <p>Uses the overload that exists unchanged on 26.3 and 26.4; each version fills
+	 * in its own GUI texture pipeline internally.</p>
+	 */
+	public static void draw(GuiGraphicsExtractor graphics, Identifier icon, int x, int y, int width, int height) {
+		graphics.blit(icon, x, y, x + width, y + height, 0.0f, 1.0f, 0.0f, 1.0f);
+	}
+
 	/** Draws the whole {@code size}&times;{@code size} texture at ({@code x}, {@code y}), untinted. */
 	public static void draw(GuiGraphicsExtractor graphics, Identifier icon, int x, int y, int size) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, icon, x, y, 0.0f, 0.0f, size, size, size, size, -1);
+		draw(graphics, icon, x, y, size, size);
 	}
 
 	/** Draws the 16&times;16 GUI icon at ({@code x}, {@code y}). */
